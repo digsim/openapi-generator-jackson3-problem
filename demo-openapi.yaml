@@ -1,0 +1,44 @@
+openapi: '3.0.2'
+info:
+  version: '4.0.0'
+  title: 'Demo Services V4'
+  description: |
+    This is just a sample application to showcase what happens with property names like xYz
+  contact:
+    name: 'ACME'
+    url: 'https://acme.com'
+    email: 'mailme@acme.com'
+  license:
+    name: 'Copyright'
+servers:
+  - url: 'https://api.server.test/api/v4'
+paths:
+  '/sample':
+    post:
+      summary: 'Sample endpoint to demonstrate whats going wrong'
+      tags: [ ]
+      description: |
+        It clearly shows how simple things can go terribly wrong
+      operationId: saveFinancialData
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FinancialDataRequest'
+      responses:
+        '204':
+          description: Import OK (No Content)
+
+components:
+  schemas:
+    FinancialDataRequest:
+      title: FinancialDataRequest
+      type: object
+      properties:
+        id:
+          type: string
+        v_currency_type:
+          type: string
+      required:
+        - v_currency_type
